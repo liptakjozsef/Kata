@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="hu" translate="no">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google" content="notranslate">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boldog Új Évet Kislányunk! 🥂✨</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #3b0d26 0%, #1a0612 65%, #0d0208 100%);
+      color: #fff8f0;
+      font-family: 'Georgia', serif;
+      text-align: center;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .container {
+      position: relative;
+      z-index: 10;
+      padding: 45px 20px 100px;
+      max-width: 580px;
+      margin: 0 auto;
+    }
+    h1 {
+      font-size: 2.2rem;
+      color: #ffd166;
+      text-shadow: 0 0 15px rgba(255, 209, 102, 0.5);
+      margin-bottom: 20px;
+      font-family: 'Segoe UI', sans-serif;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 209, 102, 0.35);
+      border-radius: 18px;
+      padding: 28px 22px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+      backdrop-filter: blur(4px);
+    }
+    .greeting {
+      font-size: 1.2rem;
+      line-height: 1.8;
+      color: #ffefd5;
+      margin-bottom: 22px;
+    }
+    .photo {
+      width: 280px;
+      max-width: 88%;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 209, 102, 0.6);
+      margin: 10px 0 22px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+    }
+    .signature {
+      font-size: 1.35rem;
+      font-style: italic;
+      color: #ffd166;
+      margin-top: 10px;
+    }
+    /* Hulló csillagok és szívek */
+    .falling-item {
+      position: fixed;
+      top: -40px;
+      pointer-events: none;
+      user-select: none;
+      z-index: 5;
+    }
+    /* Pezsgős koccintás gomb */
+    #toastBtn {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 100;
+      background: linear-gradient(45deg, #ffd166, #f78c6b);
+      color: #2b091c;
+      border: none;
+      padding: 12px 20px;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: bold;
+      font-family: 'Segoe UI', sans-serif;
+      cursor: pointer;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.5);
+    }
+    #toastBtn:active { transform: scale(0.95); }
+    #fxCanvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 50;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h1>✨ Boldog Új Évet, Kislányunk! 🥂</h1>
+
+    <div class="card">
+      <p class="greeting">
+        Nekünk mindig a mi kis lányunk maradsz! ❤️<br>
+        Kívánjuk, hogy az új esztendő hozzon számodra rengeteg egészséget, 
+        nyugalmat, mosolyt és sok-sok boldog pillanatot minden egyes nap!
+      </p>
+
+      <!-- Ha feltöltesz egy fotót, írd át a fájlnevet a src="" részben -->
+      <img src="kislanyunk.jpg" alt="Boldog Új Évet" class="photo">
+
+      <p class="signature">
+        Szeretettel ölelünk:<br>
+        <strong>Dad és Nyuszi</strong> 💖
+      </p>
+    </div>
+  </div>
+
+  <button id="toastBtn">Koccintsunk az új évre! 🥂</button>
+  <canvas id="fxCanvas"></canvas>
+
+  <script>
+    // 1. Hulló ünnepi ikonok
+    const symbols = ["✨", "🥂", "💖", "🌟", "🎊"];
+    function createFalling() {
+      const el = document.createElement("div");
+      el.className = "falling-item";
+      el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+      el.style.left = Math.random() * 100 + "vw";
+      el.style.fontSize = (15 + Math.random() * 16) + "px";
+      document.body.appendChild(el);
+
+      const duration = 5000 + Math.random() * 4000;
+      const start = Date.now();
+      function animate() {
+        const p = (Date.now() - start) / duration;
+        el.style.top = (-40 + p * (window.innerHeight + 80)) + "px";
+        el.style.transform = `translateX(${Math.sin(p * 4) * 20}px)`;
+        if (p < 1) requestAnimationFrame(animate);
+        else el.remove();
+      }
+      animate();
+    }
+    setInterval(createFalling, 380);
+
+    // 2. Pezsgőspohár-koccanás hang és arany csillagszórás
+    const canvas = document.getElementById("fxCanvas");
+    const ctx = canvas.getContext("2d");
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener("resize", resize);
+    resize();
+
+    let particles = [];
+
+    function playClinkSound() {
+      const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      [1950, 2450].forEach(freq => {
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.25, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 1.1);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 1.1);
+      });
+    }
+
+    document.getElementById("toastBtn").addEventListener("click", () => {
+      playClinkSound();
+      for (let i = 0; i < 80; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 5 + 1.5;
+        particles.push({
+          x: canvas.width / 2,
+          y: canvas.height / 2,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          life: 70
+        });
+      }
+    });
+
+    function animateParticles() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.04;
+        p.life--;
+        ctx.fillStyle = `rgba(255, 215, 100, ${p.life / 70})`;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, 3, 0, Math.PI * 2);
+        ctx.fill();
+        if (p.life <= 0) particles.splice(i, 1);
+      }
+      requestAnimationFrame(animateParticles);
+    }
+    animateParticles();
+  </script>
+</body>
+</html>
