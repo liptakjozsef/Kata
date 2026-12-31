@@ -19,8 +19,8 @@
     .container {
       position: relative;
       z-index: 10;
-      padding: 45px 20px 100px;
-      max-width: 580px;
+      padding: 45px 15px 100px;
+      max-width: 650px;
       margin: 0 auto;
     }
     h1 {
@@ -34,7 +34,7 @@
       background: rgba(255, 255, 255, 0.07);
       border: 1px solid rgba(255, 209, 102, 0.35);
       border-radius: 18px;
-      padding: 28px 22px;
+      padding: 28px 18px;
       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
       backdrop-filter: blur(4px);
     }
@@ -49,13 +49,20 @@
       color: #ffd166;
       margin-bottom: 20px;
     }
+    .photo-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      margin: 15px 0 22px;
+    }
     .photo {
-      width: 280px;
-      max-width: 88%;
-      border-radius: 14px;
+      width: 31%;
+      max-width: 180px;
+      border-radius: 12px;
       border: 2px solid rgba(255, 209, 102, 0.6);
-      margin: 10px 0 22px;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5);
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.5);
+      object-fit: cover;
     }
     .signature {
       font-size: 1.35rem;
@@ -105,18 +112,22 @@
 
     <div class="card">
       <p class="greeting">
-        „Szeretünk a kislányért, aki valaha voltál, a csodálatos nőért, aki vagy, és drága lányunkként, aki örökre leszel.” ❤️
+        „Szeretünk a kislányért, aki valaha voltál, a csodálatos nőért, aki vagy, és drága lányunkként, aki örökké leszel.” ❤️
       </p>
       <p class="new-year-wish">
         Egészségben és örömökben gazdag, boldog új esztendőt kívánunk!
       </p>
 
-      <!-- Ha feltöltesz egy fotót, írd át a fájlnevet a src="" részben -->
-      <img src="kislanyunk.jpg" alt="Boldog Új Évet" class="photo">
+      <!-- Három kép egymás mellett -->
+      <div class="photo-row">
+        <img src="kep1.jpeg" alt="1. kép" class="photo">
+        <img src="kep2.jpeg" alt="2. kép" class="photo">
+        <img src="kep3.jpeg" alt="3. kép" class="photo">
+      </div>
 
       <p class="signature">
         Szeretettel ölelünk:<br>
-        <strong>Dad és Nyuszi</strong> 💖
+        <strong>Dad és Anya</strong> 💖
       </p>
     </div>
   </div>
@@ -209,4 +220,5 @@
   </script>
 </body>
 </html>
+
 
