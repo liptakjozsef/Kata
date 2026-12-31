@@ -39,10 +39,15 @@
       backdrop-filter: blur(4px);
     }
     .greeting {
-      font-size: 1.2rem;
+      font-size: 1.25rem;
       line-height: 1.8;
       color: #ffefd5;
-      margin-bottom: 22px;
+      margin-bottom: 18px;
+    }
+    .new-year-wish {
+      font-size: 1.1rem;
+      color: #ffd166;
+      margin-bottom: 20px;
     }
     .photo {
       width: 280px;
@@ -58,7 +63,6 @@
       color: #ffd166;
       margin-top: 10px;
     }
-    /* Hulló csillagok és szívek */
     .falling-item {
       position: fixed;
       top: -40px;
@@ -66,7 +70,6 @@
       user-select: none;
       z-index: 5;
     }
-    /* Pezsgős koccintás gomb */
     #toastBtn {
       position: fixed;
       bottom: 22px;
@@ -98,13 +101,14 @@
 <body>
 
   <div class="container">
-    <h1>✨ Boldog Új Évet, Kislányunk! 🥂</h1>
+    <h1>✨ Boldog Új Évet! 🥂</h1>
 
     <div class="card">
       <p class="greeting">
-        Nekünk mindig a mi kis lányunk maradsz! ❤️<br>
-        Kívánjuk, hogy az új esztendő hozzon számodra rengeteg egészséget, 
-        nyugalmat, mosolyt és sok-sok boldog pillanatot minden egyes nap!
+        „Szeretünk a kislányért, aki valaha voltál, a csodálatos nőért, aki vagy, és drága lányunkként, aki örökre leszel.” ❤️
+      </p>
+      <p class="new-year-wish">
+        Egészségben és örömökben gazdag, boldog új esztendőt kívánunk!
       </p>
 
       <!-- Ha feltöltesz egy fotót, írd át a fájlnevet a src="" részben -->
@@ -121,7 +125,6 @@
   <canvas id="fxCanvas"></canvas>
 
   <script>
-    // 1. Hulló ünnepi ikonok
     const symbols = ["✨", "🥂", "💖", "🌟", "🎊"];
     function createFalling() {
       const el = document.createElement("div");
@@ -144,7 +147,6 @@
     }
     setInterval(createFalling, 380);
 
-    // 2. Pezsgőspohár-koccanás hang és arany csillagszórás
     const canvas = document.getElementById("fxCanvas");
     const ctx = canvas.getContext("2d");
     function resize() {
@@ -207,3 +209,4 @@
   </script>
 </body>
 </html>
+
